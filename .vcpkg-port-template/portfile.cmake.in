@@ -1,0 +1,25 @@
+vcpkg_download_distfile(ARCHIVE
+    URLS "@ARCHIVE_URL@"
+    FILENAME "@PORT@-@TAG@.tar.gz"
+    SHA512 @SOURCE_SHA512@
+)
+
+vcpkg_extract_source_archive(
+    SOURCE_PATH
+    ARCHIVE "${ARCHIVE}"
+)
+
+file(INSTALL
+    "${SOURCE_PATH}/asio_compatibility.hpp"
+    "${SOURCE_PATH}/client_http.hpp"
+    "${SOURCE_PATH}/client_https.hpp"
+    "${SOURCE_PATH}/crypto.hpp"
+    "${SOURCE_PATH}/mutex.hpp"
+    "${SOURCE_PATH}/server_http.hpp"
+    "${SOURCE_PATH}/server_https.hpp"
+    "${SOURCE_PATH}/status_code.hpp"
+    "${SOURCE_PATH}/utility.hpp"
+    DESTINATION "${CURRENT_PACKAGES_DIR}/include/simple-web-server"
+)
+
+vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE")
